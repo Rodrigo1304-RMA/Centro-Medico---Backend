@@ -11,28 +11,24 @@ public class Horario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idHor;
-    private String fecAsig;
-    private String horaCita;
-    private String esp;
-    private String med;
-    private String nomPaciente;
-    private int duracionMinutos;
+    private String fecha;
+    private String consultorio;
     private String est;
+    private Long idMed;
     private Long idEmp;
+    private int totalMinutos;
 
     public Horario() {
     }
 
-    public Horario(Long idHor, String fecAsig, String horaCita, String esp, String med, String nomPaciente, int duracionMinutos, String est, Long idEmp) {
+    public Horario(Long idHor, String fecha, String consultorio, String est, Long idMed, Long idEmp, int totalMinutos) {
         this.idHor = idHor;
-        this.fecAsig = fecAsig;
-        this.horaCita = horaCita;
-        this.esp = esp;
-        this.med = med;
-        this.nomPaciente = nomPaciente;
-        this.duracionMinutos = duracionMinutos;
+        this.fecha = fecha;
+        this.consultorio = consultorio;
         this.est = est;
+        this.idMed = idMed;
         this.idEmp = idEmp;
+        this.totalMinutos = totalMinutos;
     }
 
     public Long getIdHor() {
@@ -43,52 +39,20 @@ public class Horario {
         this.idHor = idHor;
     }
 
-    public String getFecAsig() {
-        return fecAsig;
+    public String getFecha() {
+        return fecha;
     }
 
-    public void setFecAsig(String fecAsig) {
-        this.fecAsig = fecAsig;
+    public void setFecha(String fecha) {
+        this.fecha = fecha;
     }
 
-    public String getHoraCita() {
-        return horaCita;
+    public String getConsultorio() {
+        return consultorio;
     }
 
-    public void setHoraCita(String horaCita) {
-        this.horaCita = horaCita;
-    }
-
-    public String getEsp() {
-        return esp;
-    }
-
-    public void setEsp(String esp) {
-        this.esp = esp;
-    }
-
-    public String getMed() {
-        return med;
-    }
-
-    public void setMed(String med) {
-        this.med = med;
-    }
-
-    public String getNomPaciente() {
-        return nomPaciente;
-    }
-
-    public void setNomPaciente(String nomPaciente) {
-        this.nomPaciente = nomPaciente;
-    }
-
-    public int getDuracionMinutos() {
-        return duracionMinutos;
-    }
-
-    public void setDuracionMinutos(int duracionMinutos) {
-        this.duracionMinutos = duracionMinutos;
+    public void setConsultorio(String consultorio) {
+        this.consultorio = consultorio;
     }
 
     public String getEst() {
@@ -99,11 +63,27 @@ public class Horario {
         this.est = est;
     }
 
+    public Long getIdMed() {
+        return idMed;
+    }
+
+    public void setIdMed(Long idMed) {
+        this.idMed = idMed;
+    }
+
     public Long getIdEmp() {
         return idEmp;
     }
 
     public void setIdEmp(Long idEmp) {
         this.idEmp = idEmp;
+    }
+
+    public int getTotalMinutos() {
+        return totalMinutos;
+    }
+
+    public void setTotalMinutos(int totalMinutos) {
+        this.totalMinutos = totalMinutos;
     }
 }

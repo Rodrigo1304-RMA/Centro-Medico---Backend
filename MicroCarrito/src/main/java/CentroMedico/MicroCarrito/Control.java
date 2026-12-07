@@ -11,15 +11,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/cesta")
+@RequestMapping("/carrito")
 public class Control {
 
     @Autowired
     private Servicio s;
 
     @PostMapping("/agregar")
-    public Linea agregar(@RequestBody Linea lin) {
-        return s.agregar(lin);
+    public void agregar(@RequestBody Linea lin) {
+        s.agregar(lin);
     }
 
     @DeleteMapping("/quitar/{idLin}")
@@ -38,7 +38,7 @@ public class Control {
     }
 
     @GetMapping("/total")
-    public int getTotalMinutos() {
-        return s.getTotalMinutos();
+    public int totalMinutos() {
+        return s.totalMinutos();
     }
 }

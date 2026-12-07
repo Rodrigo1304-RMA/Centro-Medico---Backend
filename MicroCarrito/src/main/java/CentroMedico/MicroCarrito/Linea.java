@@ -11,34 +11,20 @@ public class Linea {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idLin;
-    private Long idProg;
-    private Long idInt;
-    private String med;
-    private String esp;
-    private String franja;
-    private int durMin;
-    private int can;
+    private Long idFra;
+    private String ini;
+    private String fin;
+    private String est;
 
     public Linea() {
     }
 
-    public Linea(Long idLin, Long idProg, Long idInt, String med, String esp, String franja, int durMin, int can) {
+    public Linea(Long idLin, Long idFra, String ini, String fin, String est) {
         this.idLin = idLin;
-        this.idProg = idProg;
-        this.idInt = idInt;
-        this.med = med;
-        this.esp = esp;
-        this.franja = franja;
-        this.durMin = durMin;
-        this.can = can;
-    }
-
-    public int getSubTotalMin() {
-        return durMin * (can > 0 ? can : 1);
-    }
-
-    public int getSubTotalMinutos() {
-        return getSubTotalMin();
+        this.idFra = idFra;
+        this.ini = ini;
+        this.fin = fin;
+        this.est = est;
     }
 
     public Long getIdLin() {
@@ -49,59 +35,35 @@ public class Linea {
         this.idLin = idLin;
     }
 
-    public Long getIdProg() {
-        return idProg;
+    public Long getIdFra() {
+        return idFra;
     }
 
-    public void setIdProg(Long idProg) {
-        this.idProg = idProg;
+    public void setIdFra(Long idFra) {
+        this.idFra = idFra;
     }
 
-    public Long getIdInt() {
-        return idInt;
+    public String getIni() {
+        return ini;
     }
 
-    public void setIdInt(Long idInt) {
-        this.idInt = idInt;
+    public void setIni(String ini) {
+        this.ini = ini;
     }
 
-    public String getMed() {
-        return med;
+    public String getFin() {
+        return fin;
     }
 
-    public void setMed(String med) {
-        this.med = med;
+    public void setFin(String fin) {
+        this.fin = fin;
     }
 
-    public String getEsp() {
-        return esp;
+    public String getEst() {
+        return est;
     }
 
-    public void setEsp(String esp) {
-        this.esp = esp;
-    }
-
-    public String getFranja() {
-        return franja;
-    }
-
-    public void setFranja(String franja) {
-        this.franja = franja;
-    }
-
-    public int getDurMin() {
-        return durMin;
-    }
-
-    public void setDurMin(int durMin) {
-        this.durMin = durMin;
-    }
-
-    public int getCan() {
-        return can;
-    }
-
-    public void setCan(int can) {
-        this.can = can;
+    public void setEst(String est) {
+        this.est = est;
     }
 }
