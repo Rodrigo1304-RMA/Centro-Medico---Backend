@@ -21,4 +21,8 @@ public class Servicio {
     public List<Horario> listar() {
         return r.findAll();
     }
+    
+    public void eliminar(Long idHor){
+        r.deleteById(idHor);
+    }
 }
