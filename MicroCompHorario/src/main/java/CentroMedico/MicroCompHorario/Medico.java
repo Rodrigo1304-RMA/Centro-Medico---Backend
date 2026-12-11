@@ -4,11 +4,12 @@ public class Medico {
     private Long idMed;
     private String nom;
     private String esp;
+    private String pas;
 
     public Medico() {
     }
 
-    public Medico(Long idMed, String nom, String esp) {
+    public Medico(Long idMed, String nom, String esp, String pas) {
         this.idMed = idMed;
         this.nom = nom;
         this.esp = esp;
@@ -36,5 +37,13 @@ public class Medico {
     
     public void setEsp(String esp) {
         this.esp = esp;
+    }
+    
+    public String getPas() {
+        return pas;
+    }
+    
+    public void setPas(String pas) {
+        this.pas = pas;
     }
 }

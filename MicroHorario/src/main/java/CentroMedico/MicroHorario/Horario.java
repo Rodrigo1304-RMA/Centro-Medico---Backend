@@ -17,11 +17,12 @@ public class Horario {
     private Long idMed;
     private Long idEmp;
     private int totalMinutos;
+    private String esp;
 
     public Horario() {
     }
 
-    public Horario(Long idHor, String fecha, String consultorio, String est, Long idMed, Long idEmp, int totalMinutos) {
+    public Horario(Long idHor, String fecha, String consultorio, String est, Long idMed, Long idEmp, int totalMinutos, String esp) {
         this.idHor = idHor;
         this.fecha = fecha;
         this.consultorio = consultorio;
@@ -29,6 +30,7 @@ public class Horario {
         this.idMed = idMed;
         this.idEmp = idEmp;
         this.totalMinutos = totalMinutos;
+        this.esp= esp;
     }
 
     public Long getIdHor() {
@@ -85,5 +87,13 @@ public class Horario {
 
     public void setTotalMinutos(int totalMinutos) {
         this.totalMinutos = totalMinutos;
+    }
+    
+    public String getEsp() {
+        return esp;
+    }
+    
+    public void setEsp(String esp) {
+        this.esp = esp;
     }
 }

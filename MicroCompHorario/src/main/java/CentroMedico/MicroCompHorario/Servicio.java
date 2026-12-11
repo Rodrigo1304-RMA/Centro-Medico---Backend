@@ -12,11 +12,11 @@ public class Servicio {
     @Autowired
     private RestTemplate rest;
 
-    private final String URL_MEDICO = "http://localhost:8081/medico";
-    private final String URL_EMPLEADO = "http://localhost:8082/empleado";
-    private final String URL_FRANJA = "http://localhost:8083/franja";
-    private final String URL_CARRITO = "http://localhost:8084/carrito";
-    private final String URL_HORARIO = "http://localhost:8085/horario";
+    private final String URL_MEDICO = "http://localhost:8082/medico";
+    private final String URL_EMPLEADO = "http://localhost:7071/empleado";
+    private final String URL_FRANJA = "http://localhost:7073/franja";
+    private final String URL_CARRITO = "http://localhost:7074/carrito";
+    private final String URL_HORARIO = "http://localhost:7072/horario";
 
     private Salida sal;
     private Horario hor;
@@ -56,6 +56,9 @@ public class Servicio {
 
     public Salida nuevoHorario(Entrada e) {
         Medico med = rest.getForObject(URL_MEDICO + "/buscar/" + e.getIdMed(), Medico.class);
+        if (med != null) {
+            med.setPas(null);
+        }
         Empleado emp = rest.getForObject(URL_EMPLEADO + "/buscar/" + e.getIdEmp(), Empleado.class);
         if (emp != null) {
             emp.setPas(null);
@@ -93,6 +96,7 @@ public class Servicio {
 
         Long idMed = (this.sal.getMedico() != null) ? this.sal.getMedico().getIdMed() : null;
         Long idEmp = (this.sal.getEmpleado() != null) ? this.sal.getEmpleado().getIdEmp() : null;
+        String esp = (this.sal.getMedico() != null) ? this.sal.getMedico().getEsp() : null;
 
         Horario h = new Horario(
                 null,
@@ -101,7 +105,8 @@ public class Servicio {
                 this.estadoActual,
                 idMed,
                 idEmp,
-                this.sal.getTotalMinutos()
+                this.sal.getTotalMinutos(),
+                esp
         );
 
         this.hor = rest.postForObject(URL_HORARIO + "/grabar", h, Horario.class);

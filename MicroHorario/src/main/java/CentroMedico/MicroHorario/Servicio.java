@@ -25,4 +25,21 @@ public class Servicio {
     public void eliminar(Long idHor){
         r.deleteById(idHor);
     }
+    
+    public List<Horario> listarPorMedico(Long idMed) {
+        return r.findByIdMed(idMed);
+    }
+
+    public List<Horario> listarPorEspecialidad(String esp) {
+        return r.findByEspIgnoreCase(esp);
+    }
+
+    public Horario actualizarEstado(Long idHor, String est) {
+        Horario h = r.findById(idHor).orElse(null);
+        if (h != null) {
+            h.setEst(est);
+            return r.save(h);
+        }
+        return null;
+    }
 }
